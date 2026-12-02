@@ -27,7 +27,7 @@ Times vary with the testnet: a check usually takes 10 to 30 seconds.
 | Command | Expected |
 |---|---|
 | `npm ci && npm test` | `pass 68`, `fail 0`, no network |
-| `node scripts/verify-receipts.mjs` | `signals 131 · verified 131 · not found 0 · mismatched 0` (more as receipts are added) |
+| `node scripts/verify-receipts.mjs` | `signals 228 · verified 228 · not found 0 · mismatched 0` (more as receipts are added) |
 | `node scripts/dashboard.mjs` | Rebuilds `docs/index.html`, the receipts dashboard |
 
 ## With a funded testnet key (spends a few cents of test USDC)

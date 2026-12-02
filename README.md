@@ -7,7 +7,7 @@
 [![test](https://github.com/subheeksh5599/keel/actions/workflows/test.yml/badge.svg)](https://github.com/subheeksh5599/keel/actions/workflows/test.yml)
 ![Tests](https://img.shields.io/badge/tests-68%20passing-2ecc71)
 [![Bot](https://img.shields.io/badge/Telegram-%40keel567__bot-26a5e4?logo=telegram)](https://t.me/keel567_bot)
-[![Receipts](https://img.shields.io/badge/receipts-131%2F131%20verified-0b7285)](#verify-every-claim-in-one-command)
+[![Receipts](https://img.shields.io/badge/receipts-228%2F228%20verified-0b7285)](#verify-every-claim-in-one-command)
 ![Pre-registered](https://img.shields.io/badge/pre--registered%20verdicts-8%2F8-0b7285)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 ![Stack](https://img.shields.io/badge/Node%2020%2B%20·%20viem%20·%20Telegram%20Bot%20API%20·%20Telegraph%20testnet-14151a)
@@ -40,12 +40,12 @@ Keel never calls a rumour false on tracking alone. A ship that is moored can sti
 | Evidence run | 6 rumours, 22 paid answers | [`receipts/evidence-2026-11-27T10-03-55-961Z.json`](receipts/evidence-2026-11-27T10-03-55-961Z.json) |
 | Pre-registered run | 8 new rumours, expected verdicts [committed first](evidence/preregistered-2026-11-27.json) (commit `0db8c3c`), then run live: **8 of 8 matched** | [`receipts/preregistered-2026-11-27T16-12-37-714Z.json`](receipts/preregistered-2026-11-27T16-12-37-714Z.json) |
 | Checks through Telegram | 5 on 28 Nov (private chat and the group), each saved as a receipt with no chat id | [`receipts/telegram/`](receipts/telegram/) |
-| Watches | 46 polls on 3 ships over about 38 hours, $0.47 in all; one alert (sanctioned EAGLE S gone quiet), VIKING GLORY and MEGASTAR found on every poll | [`receipts/telegram/watch-log.jsonl`](receipts/telegram/watch-log.jsonl), pulled by `scripts/pull-receipts.sh` |
-| Receipt check | 131 / 131 signals verified on the node | `node scripts/verify-receipts.mjs`, output [below](#verify-every-claim-in-one-command) |
+| Watches | 147 polls on 3 ships over 5 days, $1.44 in all; EAGLE S (sanctioned) unheard on all 52 polls, one alert | [`receipts/telegram/watch-log.jsonl`](receipts/telegram/watch-log.jsonl), pulled by `scripts/pull-receipts.sh` |
+| Receipt check | 228 / 228 signals verified on the node | `node scripts/verify-receipts.mjs`, output [below](#verify-every-claim-in-one-command) |
 | Public verdict group | Bot posts each verdict (no user identity) | [keelverdict](https://t.me/+Kzl7YJUEUedhZmY1) |
 | Receipts dashboard | Every saved check, each answer linked to its signal | [subheeksh5599.github.io/keel](https://subheeksh5599.github.io/keel/), built by `scripts/dashboard.mjs` |
 | Tutorial | Buy one live ship position in about 40 lines | [`docs/TUTORIAL.md`](docs/TUTORIAL.md), [`examples/buy-position.mjs`](examples/buy-position.mjs) |
-| Progress updates | Public, in the mission thread | [27 Nov](https://github.com/telegraphprotocol/bounties/issues/193#issuecomment-7223086012) · [28 Nov](https://github.com/telegraphprotocol/bounties/issues/193#issuecomment-7238343146) · [29 Nov](https://github.com/telegraphprotocol/bounties/issues/193#issuecomment-7251672284) |
+| Progress updates | Public, in the mission thread | [27 Nov](https://github.com/telegraphprotocol/bounties/issues/193#issuecomment-7223086012) · [28 Nov](https://github.com/telegraphprotocol/bounties/issues/193#issuecomment-7238343146) · [29 Nov](https://github.com/telegraphprotocol/bounties/issues/193#issuecomment-7251672284) · [2 Dec](https://github.com/telegraphprotocol/bounties/issues/193#issuecomment-7338346770) |
 | Public post | Launch post on X with the demo video | [x.com/subheeksh/status/2126640537709261124](https://x.com/subheeksh/status/2126640537709261124) |
 | Tests | 68 passing, no network needed | `npm test`, and CI on every push |
 
@@ -134,7 +134,7 @@ No key and no wallet. The script opens every signal saved under `receipts/` (inc
 
 ```
 $ node scripts/verify-receipts.mjs
-signals 131 · verified 131 · not found 0 · mismatched 0 · paid by 0x2925d43c1e21888706d8b3b2223050af14ddaed4 · $1.31 test USDC across 12 file(s)
+signals 228 · verified 228 · not found 0 · mismatched 0 · paid by 0x2925d43c1e21888706d8b3b2223050af14ddaed4 · $2.28 test USDC across 12 file(s)
 ```
 
 ## What Keel is NOT
@@ -334,7 +334,7 @@ From the 65 paid answers bought by checks in `receipts/` (27 Nov 2026; watch pol
 | Evidence completeness | 36 of 55 answers in the two evidence runs carried data | The rest are billed empty answers (no coverage, no fact-check verdict), kept in the receipts and shown as ✗ |
 | False "disagrees" | None found in 8 "disagrees" verdicts | Each re-read against the ship's own broadcast in the signal record (position, speed, status); 7 of the 8 were backed by two operators |
 | Failure cases | Reproducible: no coverage, a ship that does not exist, no ship named | Both evidence runs |
-| Watch alerts | 1 alert in 46 polls, and it was right (EAGLE S unheard for 14 days); no alert fired for the ferry that kept transmitting | `receipts/telegram/watch-log.jsonl`; too few days yet to measure missed alerts |
+| Watch alerts | 5 alerts in 147 polls. EAGLE S gone quiet was right. 3 quiet alerts on the two ferries near their home ports look like tracker gaps (one came back 2 h later), so the quiet threshold is too eager for ferries in port | `receipts/telegram/watch-log.jsonl`; too few days yet to measure missed alerts |
 
 ## Engineering decisions & the traps that taught me something
 
@@ -350,7 +350,7 @@ From the 65 paid answers bought by checks in `receipts/` (27 Nov 2026; watch pol
 
 | Item | Status | Proof |
 |---|---|---|
-| Escrow-paid asks on the Telegraph testnet | Live | 131 signals in `receipts/`, re-verified by `scripts/verify-receipts.mjs` |
+| Escrow-paid asks on the Telegraph testnet | Live | 228 signals in `receipts/`, re-verified by `scripts/verify-receipts.mjs` |
 | Two tracking operators, cross-checked | Live where both cover (the Baltic); one source elsewhere, and the reply says so | Evidence rows 1 and 3; `test/assess.test.mjs` |
 | Sanctions from two independent sources | Live | Evidence rows 4 and 5; `test/pipeline.test.mjs` |
 | Signal enrichment (IMO, MMSI, nav status, same-name count) | Live | `src/check.mjs`; `signal enrichment: …` test |
